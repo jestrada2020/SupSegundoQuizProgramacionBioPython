@@ -1,2 +1,2 @@
-# SupSegundoQuizProgramacionBioPython
-Supletorio de programación segundo quiz
+# PrimerQuizBioPythonV1
+Aplicación para verificar lo aprendido en el curso

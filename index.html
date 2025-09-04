@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+  <html lang="es">
+    <head>
+    <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Segundo Quiz de Shiny for Python - 30 Preguntas Esenciales</title>
+        <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+          <link rel="stylesheet" href="css/styles.css">
+          </head>
+          <body class="bg-gray-50">
+          <div class="container mx-auto px-4 py-8">
+          <h1 class="text-3xl font-bold text-center text-blue-700 border-b-2 border-blue-500 pb-4 mb-6">Segundo Quiz de Shiny for Python</h1>
+          <h2 class="text-xl font-semibold text-center text-blue-600 mb-8">Aplicaciones Interactivas con Shiny for Python (50 puntos - 30 preguntas)</h2>
+          
+          <!-- Información del estudiante -->
+          <div class="bg-blue-50 p-5 rounded-lg shadow-sm mb-6">
+          <h3 class="text-lg font-semibold text-blue-800 mb-4">Información del Estudiante</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+          <label for="nombre" class="block text-sm font-medium text-gray-700 mb-1">Nombre Completo:</label>
+          <input type="text" id="nombre" placeholder="Ingrese su nombre completo" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+          <label for="apellidos" class="block text-sm font-medium text-gray-700 mb-1">Apellidos Completos:</label>
+          <input type="text" id="apellidos" placeholder="Ingrese sus apellidos" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+          <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico:</label>
+          <input type="email" id="email" placeholder="Ingrese su correo electrónico" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          </div>
+          </div>
+          
+          <!-- Instrucciones -->
+          <div class="bg-yellow-50 p-5 rounded-lg border-l-4 border-yellow-400 mb-6">
+          <h3 class="text-lg font-semibold text-gray-800 mb-2">Instrucciones Generales</h3>
+          <ul class="list-disc pl-5 space-y-1">
+          <li>Completa los <strong>espacios en blanco</strong> en cada fragmento de código Shiny for Python.</li>
+          <li>Los espacios están marcados con <span class="code-placeholder">[...]</span>.</li>
+          <li>Usa la estructura básica de Shiny: UI, función del servidor y creación de la aplicación.</li>
+          <li>Haz clic en <strong>"Verificar Respuesta"</strong> en cada pregunta para obtener retroalimentación.</li>
+          <li>Cuando completes todas las preguntas, haz clic en <strong>"Calcular Nota Final"</strong>.</li>
+          <li>El resultado de tu evaluación se enviará automáticamente por correo electrónico.</li>
+          </ul>
+          </div>
+          
+          <!-- Barra de progreso -->
+          <div class="w-full bg-gray-200 rounded-full h-6 mb-8">
+          <div id="progress-bar" class="bg-green-500 h-6 rounded-full text-center text-white text-sm leading-6" style="width: 0%">0%</div>
+          </div>
+          
+          <h2 class="text-xl font-semibold text-gray-800 mb-6">Sección de Preguntas - Shiny for Python (Total: 50 Puntos - 30 Preguntas)</h2>
+          
+          <!-- Contenedor de Preguntas -->
+          <div id="questions-container" class="space-y-8">
+          
+          <!-- CATEGORÍA 1: INTERFAZ DE USUARIO (UI) -->
+          <h3 class="text-lg font-semibold text-blue-600 border-b border-blue-300 pb-2">Interfaz de Usuario (UI) - Shiny for Python (12 puntos)</h3>
+          
+          <!-- Pregunta 1 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q1">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">1. Función dostramos - Análisis de Código</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">1 Punto</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa el código de la función dostramos que retorna x² si x≥0, y -x² si x&lt;0.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: La función tiene dos tramos con diferentes comportamientos según el signo de x.</p>
+          </div>
+          <div class="code-container">
+          <pre>def dostramos(x):
+  if x >= 0:
+    <span class="code-placeholder" id="q1-part1" contenteditable="true">[...]</span> x**2
+  <span class="code-placeholder" id="q1-part2" contenteditable="true">[...]</span>:
+    return -x**2</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(1)">Verificar Respuesta</button>
+          <div id="q1-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 2 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q2">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">2. Aplicación Shiny Completa - Función dostramos</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">3 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa el código de la aplicación Shiny que implementa la función dostramos con interfaz de usuario y servidor.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Necesitas completar importaciones, UI, función del servidor, decoradores y creación de la app.</p>
+          </div>
+          <div class="code-container">
+          <pre># Estructura básica de una aplicación Shiny
+from shiny import <span class="code-placeholder" id="q2-part1" contenteditable="true">[...]</span>, <span class="code-placeholder" id="q2-part2" contenteditable="true">[...]</span>, render
+import numpy as np
+import math 
+
+# 1. Interfaz de Usuario (UI)
+app_ui = ui.<span class="code-placeholder" id="q2-part3" contenteditable="true">[...]</span>(
+  ui.h2("Mi función con dos tramos"),
+  ui.input_slider("n", "Número:", -10, 10, 0),
+  ui.output_text("resultado")
+)
+
+# 2. Función del Servidor
+def <span class="code-placeholder" id="q2-part4" contenteditable="true">[...]</span>(input, output, session):
+  def dostramos(x):
+    if x>=0:
+      return x**2
+    else:
+      return -x**2   
+  <span class="code-placeholder" id="q2-part5" contenteditable="true">[...]</span>
+  @render.text
+  def resultado():
+    return f"El resultado es: {dostramos(input.n())}"
+
+# 3. Crear la aplicación
+app = <span class="code-placeholder" id="q2-part6" contenteditable="true">[...]</span>(app_ui, server)</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(2)">Verificar Respuesta</button>
+          <div id="q2-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 3 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q3">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">3. Función trestramos - Tres Tramos</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa la función trestramos que tiene tres comportamientos: x si x≤1, 2x si 1&lt;x≤5, x² si x&gt;5.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: La función tiene tres tramos con diferentes condiciones y operaciones.</p>
+          </div>
+          <div class="code-container">
+          <pre>def trestramos(x):
+  <span class="code-placeholder" id="q3-part1" contenteditable="true">[...]</span> x <= 1:
+    return <span class="code-placeholder" id="q3-part2" contenteditable="true">[...]</span>
+  <span class="code-placeholder" id="q3-part3" contenteditable="true">[...]</span> x <= 5:
+    return <span class="code-placeholder" id="q3-part4" contenteditable="true">[...]</span>
+  else:
+    return x**2</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(3)">Verificar Respuesta</button>
+          <div id="q3-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 4 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q4">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">4. Aplicación Shiny con trestramos</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">3 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa la aplicación Shiny que implementa la función trestramos con interfaz de usuario.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Necesitas completar el título, slider, función server y renderizado.</p>
+          </div>
+          <div class="code-container">
+          <pre>app_ui = ui.page_fluid(
+  ui.<span class="code-placeholder" id="q4-part1" contenteditable="true">[...]</span>("Mi función con tres tramos"),
+  ui.input_slider("n", "Número:", <span class="code-placeholder" id="q4-part2" contenteditable="true">[...]</span>, 10, 0),
+  ui.output_text("resultado")
+)
+
+def server(input, output, session):
+  def trestramos(x):
+    if x <= 1:
+      return x
+    elif x <= 5:
+      return 2*x
+    else:
+      return x**2   
+  @output
+  @<span class="code-placeholder" id="q4-part3" contenteditable="true">[...]</span>.text
+  def resultado():
+    return f"El resultado es: {trestramos(<span class="code-placeholder" id="q4-part4" contenteditable="true">[...]</span>)}"
+
+app = App(app_ui, server)</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(4)">Verificar Respuesta</button>
+          <div id="q4-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 5 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q5">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">5. Función cuatrotramos - Lógica Compleja</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa la función cuatrotramos: x+1 si x&lt;0, 0 si x=0, x-1 si x&gt;0.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: La función tiene tres condiciones diferentes con operaciones específicas.</p>
+          </div>
+          <div class="code-container">
+          <pre>def cuatrotramos(x):
+  <span class="code-placeholder" id="q5-part1" contenteditable="true">[...]</span> x < 0:
+    return x <span class="code-placeholder" id="q5-part2" contenteditable="true">[...]</span> 1
+  <span class="code-placeholder" id="q5-part3" contenteditable="true">[...]</span> x == 0:
+    return <span class="code-placeholder" id="q5-part4" contenteditable="true">[...]</span>
+  else:
+    return x - 1</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(5)">Verificar Respuesta</button>
+          <div id="q5-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 6 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q6">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">6. Aplicación Shiny con cuatrotramos</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">3 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa la aplicación Shiny que implementa cuatrotramos con interfaz completa.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Incluye UI, función del servidor y renderizado de resultados.</p>
+          </div>
+          <div class="code-container">
+          <pre>app_ui = ui.page_fluid(
+  ui.h2("Mi función con <span class="code-placeholder" id="q6-part1" contenteditable="true">[...]</span> tramos"),
+  ui.<span class="code-placeholder" id="q6-part2" contenteditable="true">[...]</span>("n", "Número:", -10, 10, 0),
+  ui.output_text("resultado")
+)
+
+def server(input, output, session):
+  def cuatrotramos(x):
+    if x < 0:
+      return x + 1
+    elif x == 0:
+      return 0
+    else:
+      return x - 1   
+  @output
+  @render.<span class="code-placeholder" id="q6-part3" contenteditable="true">[...]</span>
+  def resultado():
+    return f"El resultado es: {<span class="code-placeholder" id="q6-part4" contenteditable="true">[...]</span>(input.n())}"
+
+app = App(app_ui, server)</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(6)">Verificar Respuesta</button>
+          <div id="q6-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 7 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q7">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">7. Función clasificar_numero - Condiciones</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa la función que clasifica números: "Positivo" si x&gt;0, "Negativo" si x&lt;0, "Cero" si x=0.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: La función debe manejar tres casos diferentes y retornar strings.</p>
+          </div>
+          <div class="code-container">
+          <pre>def clasificar_numero(x):
+  <span class="code-placeholder" id="q7-part1" contenteditable="true">[...]</span> x > 0:
+    return "<span class="code-placeholder" id="q7-part2" contenteditable="true">[...]</span>"
+  elif x < 0:
+    return "<span class="code-placeholder" id="q7-part3" contenteditable="true">[...]</span>"
+  <span class="code-placeholder" id="q7-part4" contenteditable="true">[...]</span>:
+    return "Cero"</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(7)">Verificar Respuesta</button>
+          <div id="q7-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 8 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q8">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">8. Aplicación Shiny con clasificar_numero</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">3 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa la aplicación que implementa el clasificador de números con interfaz.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Incluye título, función clasificadora y renderizado.</p>
+          </div>
+          <div class="code-container">
+          <pre>def clasificar_numero(x):
+  if x > 0:
+    return "Positivo"
+  elif x < 0:
+    return "Negativo"
+  else:
+    return "Cero"   
+
+app_ui = ui.page_fluid(
+  ui.h2("Mi <span class="code-placeholder" id="q8-part1" contenteditable="true">[...]</span> de numeros"),
+  ui.input_slider("n", "Número:", <span class="code-placeholder" id="q8-part2" contenteditable="true">[...]</span>, 10, 0),
+  ui.output_text("resultado")
+)
+
+def server(input, output, session):
+  @<span class="code-placeholder" id="q8-part3" contenteditable="true">[...]</span>
+  @render.text
+  def resultado():
+    return f"El resultado es: {clasificar_numero(<span class="code-placeholder" id="q8-part4" contenteditable="true">[...]</span>)}"
+
+app = App(app_ui, server)</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(8)">Verificar Respuesta</button>
+          <div id="q8-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- CATEGORÍA 2: FUNCIONES REACTIVAS Y RENDERIZADO -->
+          <h3 class="text-lg font-semibold text-blue-600 border-b border-blue-300 pb-2">Funciones Reactivas y Renderizado (14 puntos)</h3>
+          
+          <!-- Pregunta 9 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q9">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">9. Función es_mayor_de_edad - Clasificación</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa la función que determina si una persona es mayor de edad (≥18 años).</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: La función debe comparar con 18 y retornar mensajes apropiados.</p>
+          </div>
+          <div class="code-container">
+          <pre>def es_mayor_de_edad(x):
+  <span class="code-placeholder" id="q9-part1" contenteditable="true">[...]</span> x >= <span class="code-placeholder" id="q9-part2" contenteditable="true">[...]</span>:
+    return "<span class="code-placeholder" id="q9-part3" contenteditable="true">[...]</span> de edad"
+  <span class="code-placeholder" id="q9-part4" contenteditable="true">[...]</span>:
+    return "Menor de edad"</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(9)">Verificar Respuesta</button>
+          <div id="q9-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 10 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q10">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">10. Aplicación Shiny con es_mayor_de_edad</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">3 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa la aplicación que implementa el clasificador de edades con interfaz completa.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Incluye función de edad, slider apropiado y renderizado de resultados.</p>
+          </div>
+          <div class="code-container">
+          <pre>def es_mayor_de_edad(x):
+  if x >= 18:
+    return "Mayor de edad"
+  else:
+    return "Menor de edad"   
+
+app_ui = ui.page_fluid(
+  ui.h2("Mi clasificardor de <span class="code-placeholder" id="q10-part1" contenteditable="true">[...]</span>"),
+  ui.input_slider("n", "Número:", <span class="code-placeholder" id="q10-part2" contenteditable="true">[...]</span>, <span class="code-placeholder" id="q10-part3" contenteditable="true">[...]</span>, 0),
+  ui.output_text("resultado")
+)
+
+def server(input, output, session):
+  @output
+  @render.text
+  def resultado():
+    return f"El es: {es_mayor_de_edad(<span class="code-placeholder" id="q10-part4" contenteditable="true">[...]</span>)}"
+
+app = App(app_ui, server)</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(10)">Verificar Respuesta</button>
+          <div id="q10-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 11 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q11">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">11. Arrays de Python - Creación y Métodos</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa el código para crear un array de enteros y usar métodos básicos.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Los arrays requieren módulo, código de tipo, y tienen métodos como append().</p>
+          </div>
+          <div class="code-container">
+          <pre>import <span class="code-placeholder" id="q11-part1" contenteditable="true">[...]</span>
+
+# Crear un array de enteros
+arr = array.array('<span class="code-placeholder" id="q11-part2" contenteditable="true">[...]</span>', [1, 2, 3, 4, 5])
+print(arr)
+# Añadir un elemento al final
+arr.<span class="code-placeholder" id="q11-part3" contenteditable="true">[...]</span>(6)
+print(arr)
+# Convertir a lista
+lista = arr.<span class="code-placeholder" id="q11-part4" contenteditable="true">[...]</span>()
+print(lista)</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(11)">Verificar Respuesta</button>
+          <div id="q11-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 12 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q12">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">12. Listas y Tuplas - Operaciones Básicas</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa las operaciones básicas con listas y tuplas incluyendo longitud y métodos.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Las listas tienen métodos como remove(), las tuplas tienen index(), ambas usan len().</p>
+          </div>
+          <div class="code-container">
+          <pre># Operaciones con lista
+lista = [1, 2, 3, 2, 4, 2]
+lista.<span class="code-placeholder" id="q12-part1" contenteditable="true">[...]</span>(2)  # Remover primer 2
+print(<span class="code-placeholder" id="q12-part2" contenteditable="true">[...]</span>(lista))  # Longitud
+
+# Operaciones con tupla
+tupla = (1, 2, 3, 2, 4, 2)
+print(tupla.<span class="code-placeholder" id="q12-part3" contenteditable="true">[...]</span>(2))  # Índice del primer 2
+print(tupla.<span class="code-placeholder" id="q12-part4" contenteditable="true">[...]</span>(2))  # Contar ocurrencias de 2</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(12)">Verificar Respuesta</button>
+          <div id="q12-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 13 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q13">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">13. Tuplas - Acceso a Elementos</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa el código para acceder al primer y último elemento de una tupla.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Las tuplas usan índices, el primer elemento es [0] y el último es [-1].</p>
+          </div>
+          <div class="code-container">
+          <pre>mi_tupla = ('a', 'b', 'c', 'd')
+
+# Primer elemento
+primero = mi_tupla<span class="code-placeholder" id="q13-part1" contenteditable="true">[...]</span>
+print(f"Primer elemento: {primero}")
+
+# Último elemento  
+ultimo = mi_tupla<span class="code-placeholder" id="q13-part2" contenteditable="true">[...]</span>
+print(f"Último elemento: {ultimo}")
+
+# Elemento por índice
+indice = <span class="code-placeholder" id="q13-part3" contenteditable="true">[...]</span>
+elemento = <span class="code-placeholder" id="q13-part4" contenteditable="true">[...]</span>[indice]
+print(f"mi_tupla[{indice}] = {elemento}")</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(13)">Verificar Respuesta</button>
+          <div id="q13-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 14 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q14">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">14. Aplicación Shiny - Tuplas con Acceso a Elementos</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">3 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa la aplicación Shiny que permite acceder a elementos de una tupla por índice.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: La aplicación debe mostrar elementos de la tupla usando slider e índices.</p>
+          </div>
+          <div class="code-container">
+          <pre>app_ui = ui.page_fluid(
+  ui.h2("Tuplas en Python: acceder a <span class="code-placeholder" id="q14-part1" contenteditable="true">[...]</span>"),
+  ui.markdown("**mi_tupla = ('a', 'b', 'c', 'd')**"),
+  ui.input_slider("idx", "Índice:", <span class="code-placeholder" id="q14-part2" contenteditable="true">[...]</span>, 3, 0, step=1),
+  ui.output_text("elemento_idx")
+)
+
+def server(input, output, session):
+  mi_tupla = ('a', 'b', 'c', 'd')
+  @output
+  @<span class="code-placeholder" id="q14-part3" contenteditable="true">[...]</span>.text
+  def elemento_idx():
+    i = input.idx()
+    return f"mi_tupla[{i}] = {<span class="code-placeholder" id="q14-part4" contenteditable="true">[...]</span>[i]!r}"
+
+app = App(app_ui, server)</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(14)">Verificar Respuesta</button>
+          <div id="q14-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 15 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q15">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">15. Tuplas - Inmutabilidad y Modificación</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa el código que muestra cómo NO se puede modificar directamente una tupla.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Las tuplas son inmutables, pero se pueden convertir a lista para modificarlas.</p>
+          </div>
+          <div class="code-container">
+          <pre>mi_tupla = (1, 2, 3)
+
+# Esto generaría un error (tuplas son inmutables)
+# mi_tupla[1] = 4  # TypeError!
+
+# Forma correcta: convertir a lista
+lista = <span class="code-placeholder" id="q15-part1" contenteditable="true">[...]</span>(mi_tupla)
+lista[<span class="code-placeholder" id="q15-part2" contenteditable="true">[...]</span>] = 4  # Modificar la lista
+nueva_tupla = <span class="code-placeholder" id="q15-part3" contenteditable="true">[...]</span>(lista)  # Convertir de vuelta
+
+print(f"Original: {mi_tupla}")
+print(f"Modificada: {<span class="code-placeholder" id="q15-part4" contenteditable="true">[...]</span>}")</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(15)">Verificar Respuesta</button>
+          <div id="q15-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- CATEGORÍA 3: F-STRINGS Y FORMATEO -->
+          <h3 class="text-lg font-semibold text-blue-600 border-b border-blue-300 pb-2">F-Strings y Formateo (12 puntos)</h3>
+          
+          <!-- Pregunta 16 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q16">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">16. Aplicación Shiny - Modificación de Tuplas</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">3 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa la aplicación Shiny que demuestra cómo modificar tuplas usando reactive values.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Usa reactive.Value, manejo de errores y conversión lista-tupla.</p>
+          </div>
+          <div class="code-container">
+          <pre>from shiny import App, ui, render, <span class="code-placeholder" id="q16-part1" contenteditable="true">[...]</span>
+
+app_ui = ui.page_fluid(
+  ui.h2("Tuplas: intentar modificar (no es posible)"),
+  ui.input_numeric("idx", "Índice:", 1, min=0, max=2),
+  ui.input_numeric("nuevo", "Nuevo valor:", 4),
+  ui.input_action_button("aplicar", "Convertir a lista → modificar"),
+  ui.output_text("tupla_actual")
+)
+
+def server(input, output, session):
+  tupla = reactive.<span class="code-placeholder" id="q16-part2" contenteditable="true">[...]</span>((1, 2, 3))
+  
+  @reactive.Effect
+  @reactive.event(input.aplicar)
+  def _():
+    l = <span class="code-placeholder" id="q16-part3" contenteditable="true">[...]</span>(tupla.get())
+    l[input.idx()] = input.nuevo()
+    tupla.set(<span class="code-placeholder" id="q16-part4" contenteditable="true">[...]</span>(l))
+  
+  @output
+  @render.text
+  def tupla_actual():
+    return f"Tupla actual: {tupla.get()}"
+
+app = App(app_ui, server)</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(16)">Verificar Respuesta</button>
+          <div id="q16-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 17 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q17">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">17. Listas - Operaciones Avanzadas</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa las operaciones avanzadas con listas: extend, remove, count y enumerate.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Las listas tienen métodos para agregar múltiples elementos y enumerar con índices.</p>
+          </div>
+          <div class="code-container">
+          <pre># Lista inicial
+lista = [1, 2, 3]
+
+# Agregar múltiples elementos
+lista.<span class="code-placeholder" id="q17-part1" contenteditable="true">[...]</span>([4, 5, 6])
+print(f"Después de extend: {lista}")
+
+# Remover elemento específico
+lista.<span class="code-placeholder" id="q17-part2" contenteditable="true">[...]</span>(3)
+print(f"Después de remove: {lista}")
+
+# Enumerar con índices
+for i, valor in <span class="code-placeholder" id="q17-part3" contenteditable="true">[...]</span>(lista):
+  print(f"Índice {i}: <span class="code-placeholder" id="q17-part4" contenteditable="true">[...]</span>")</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(17)">Verificar Respuesta</button>
+          <div id="q17-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 18 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q18">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">18. Arrays - Operaciones con Diferentes Tipos</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa las operaciones con arrays de diferentes tipos de datos (enteros y flotantes).</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Los arrays tienen códigos de tipo y propiedades como itemsize.</p>
+          </div>
+          <div class="code-container">
+          <pre>import array
+
+# Array de flotantes
+arr_float = array.array('<span class="code-placeholder" id="q18-part1" contenteditable="true">[...]</span>', [1.1, 2.2, 3.3])
+print(f"Array flotante: {arr_float}")
+print(f"Tamaño de elemento: {arr_float.<span class="code-placeholder" id="q18-part2" contenteditable="true">[...]</span>} bytes")
+
+# Array de enteros
+arr_int = array.array('i', [1, 2, 3])
+arr_int.<span class="code-placeholder" id="q18-part3" contenteditable="true">[...]</span>(2)  # Remover elemento en índice 2
+print(f"Después de pop: {arr_int}")
+print(f"Longitud: {<span class="code-placeholder" id="q18-part4" contenteditable="true">[...]</span>(arr_int)}")</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(18)">Verificar Respuesta</button>
+          <div id="q18-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 19 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q19">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">19. Vectores NumPy - Operaciones Básicas</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa las operaciones básicas con vectores NumPy incluyendo propiedades y operaciones.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Los vectores NumPy tienen propiedades como shape, ndim, dtype y soportan operaciones elemento a elemento.</p>
+          </div>
+          <div class="code-container">
+          <pre>import numpy as np
+
+# Crear vector
+vector = <span class="code-placeholder" id="q19-part1" contenteditable="true">[...]</span>.array([1, 2, 3, 4, 5])
+print(f"Vector: {vector}")
+print(f"Forma: {vector.<span class="code-placeholder" id="q19-part2" contenteditable="true">[...]</span>}")
+print(f"Dimensiones: {vector.<span class="code-placeholder" id="q19-part3" contenteditable="true">[...]</span>}")
+
+# Operación elemento a elemento
+vector_cuadrado = vector <span class="code-placeholder" id="q19-part4" contenteditable="true">[...]</span> 2
+print(f"Vector al cuadrado: {vector_cuadrado}")</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(19)">Verificar Respuesta</button>
+          <div id="q19-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 20 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q20">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">20. Estructuras Combinadas - Arrays, Listas y Tuplas</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">3 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa las conversiones entre arrays, listas y tuplas con operaciones de slicing.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Se puede convertir entre estructuras y usar slicing con step para obtener elementos pares.</p>
+          </div>
+          <div class="code-container">
+          <pre>import array
+
+# Crear array y convertir a lista
+arr_py = array.array('i', [1, 2, 3, 4, 5])
+lista = arr_py.<span class="code-placeholder" id="q20-part1" contenteditable="true">[...]</span>()
+lista.<span class="code-placeholder" id="q20-part2" contenteditable="true">[...]</span>([6, 7, 8])
+
+# Crear tupla con elementos en posiciones pares
+tupla = <span class="code-placeholder" id="q20-part3" contenteditable="true">[...]</span>(lista[<span class="code-placeholder" id="q20-part4" contenteditable="true">[...]</span>])
+
+print(f"Lista: {len(lista)}, Tupla: {len(tupla)}, Suma tupla: {sum(tupla)}")</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(20)">Verificar Respuesta</button>
+          <div id="q20-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 21 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q21">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">21. Aplicación Shiny Avanzada - Múltiples Funciones</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">4 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa la aplicación Shiny que combina múltiples funciones: dostramos, trestramos y clasificar_numero.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: La aplicación debe permitir seleccionar qué función usar y mostrar el resultado.</p>
+          </div>
+          <div class="code-container">
+          <pre>app_ui = ui.page_fluid(
+  ui.h2("Calculadora de <span class="code-placeholder" id="q21-part1" contenteditable="true">[...]</span> Funciones"),
+  ui.<span class="code-placeholder" id="q21-part2" contenteditable="true">[...]</span>("funcion", "Seleccionar función:", 
+    {"dos": "dostramos", "tres": "trestramos", "clasif": "clasificar_numero"}),
+  ui.input_slider("valor", "Valor:", -10, 10, 0),
+  ui.output_text("resultado")
+)
+
+def server(input, output, session):
+  @output
+  @render.<span class="code-placeholder" id="q21-part3" contenteditable="true">[...]</span>
+  def resultado():
+    x = input.<span class="code-placeholder" id="q21-part4" contenteditable="true">[...]</span>()
+    if input.funcion() == "dos":
+      return f"dostramos({x}) = {dostramos(x)}"
+    elif input.funcion() == "tres":
+      return f"trestramos({x}) = {trestramos(x)}"
+    else:
+      return f"clasificar_numero({x}) = {clasificar_numero(x)}"
+
+app = App(app_ui, server)</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(21)">Verificar Respuesta</button>
+          <div id="q21-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- CATEGORÍA 4: FUNCIONES AVANZADAS -->
+          <h3 class="text-lg font-semibold text-blue-600 border-b border-blue-300 pb-2">Funciones Avanzadas (8 puntos)</h3>
+          
+          <!-- Pregunta 22 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q22">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">22. Análisis de Datos Complejo con Listas</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">3 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa la función que analiza una lista de números y clasifica el promedio como Alto, Medio o Bajo.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Calcula el promedio y usa condiciones para clasificarlo según los umbrales.</p>
+          </div>
+          <div class="code-container">
+          <pre>def analizar_datos(numeros):
+  if not <span class="code-placeholder" id="q22-part1" contenteditable="true">[...]</span>:
+    return "Lista vacía"
+  promedio = <span class="code-placeholder" id="q22-part2" contenteditable="true">[...]</span>(numeros) / len(numeros)
+  if promedio > 10:
+    return f"Alto: {promedio:<span class="code-placeholder" id="q22-part3" contenteditable="true">[...]</span>.2f}"
+  elif promedio > 5:
+    return f"Medio: {promedio:.2f}"
+  <span class="code-placeholder" id="q22-part4" contenteditable="true">[...]</span>:
+    return f"Bajo: {promedio:.2f}"
+
+# Probar con datos
+datos = [8, 12, 6, 14]
+resultado = analizar_datos(datos)
+print(resultado)</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(22)">Verificar Respuesta</button>
+          <div id="q22-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 23 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q23">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">23. Función Compleja - Edad y Número</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">3 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa la función que procesa edad y número, combinando clasificación de edad y operación matemática.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Clasifica la edad como Adulto/Menor y aplica operación según el signo del número.</p>
+          </div>
+          <div class="code-container">
+          <pre>def procesar_edad_y_numero(edad, numero):
+  # Clasificar edad
+  if edad >= <span class="code-placeholder" id="q23-part1" contenteditable="true">[...]</span>:
+    categoria_edad = "<span class="code-placeholder" id="q23-part2" contenteditable="true">[...]</span>"
+  else:
+    categoria_edad = "Menor"
+  
+  # Procesar número
+  if numero >= 0:
+    valor_procesado = numero ** <span class="code-placeholder" id="q23-part3" contenteditable="true">[...]</span>
+  else:
+    valor_procesado = -numero ** 2
+  
+  return f"{categoria_edad}: {<span class="code-placeholder" id="q23-part4" contenteditable="true">[...]</span>}"
+
+# Probar la función
+resultado = procesar_edad_y_numero(16, -4)
+print(resultado)  # Debería mostrar: "Menor: -16"</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(23)">Verificar Respuesta</button>
+          <div id="q23-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 24 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q24">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">24. Listas Avanzadas - Comprensiones y Enumerate</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa el código que usa list comprehensions y enumerate para procesar listas.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Las list comprehensions permiten crear listas de forma concisa y enumerate da índices.</p>
+          </div>
+          <div class="code-container">
+          <pre>lista = ['a', 'b', 'c']
+
+# List comprehension con enumerate
+resultado = [<span class="code-placeholder" id="q24-part1" contenteditable="true">[...]</span>"{i}:{v}" for i, v in <span class="code-placeholder" id="q24-part2" contenteditable="true">[...]</span>(lista)]
+print(f"Resultado: {resultado}")
+print(f"Longitud: {<span class="code-placeholder" id="q24-part3" contenteditable="true">[...]</span>(resultado)}")
+
+# List comprehension con condición
+numeros = [1, 2, 3, 4, 5, 6]
+pares = [x for x in numeros if x <span class="code-placeholder" id="q24-part4" contenteditable="true">[...]</span> 2 == 0]
+print(f"Números pares: {pares}")</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(24)">Verificar Respuesta</button>
+          <div id="q24-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 25 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q25">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">25. Arrays vs Listas - Comparación de Rendimiento</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa el código que compara arrays y listas, mostrando sus diferencias en tipos y propiedades.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Los arrays tienen typecode e itemsize, las listas son más flexibles en tipos.</p>
+          </div>
+          <div class="code-container">
+          <pre>import array
+
+# Array de enteros
+arr = array.<span class="code-placeholder" id="q25-part1" contenteditable="true">[...]</span>('i', [1, 2, 3])
+print(f"Array - Tipo: {arr.<span class="code-placeholder" id="q25-part2" contenteditable="true">[...]</span>}, Tamaño item: {arr.itemsize}")
+
+# Lista equivalente
+lista = [1, 2, 3]
+lista.<span class="code-placeholder" id="q25-part3" contenteditable="true">[...]</span>("texto")  # Listas permiten tipos mixtos
+print(f"Lista: {lista}")
+
+# Comparar longitudes
+print(f"Ambos tienen longitud: {len(arr) == <span class="code-placeholder" id="q25-part4" contenteditable="true">[...]</span>(lista[:-1])}")</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(25)">Verificar Respuesta</button>
+          <div id="q25-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 26 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q26">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">26. Vectores NumPy - Propiedades Avanzadas</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa el análisis de las propiedades de vectores NumPy: shape, ndim, dtype y size.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: .shape da dimensiones, .ndim número de dimensiones, .dtype tipo de datos, .size total elementos.</p>
+          </div>
+          <div class="code-container">
+          <pre>import numpy as np
+
+vector = np.array([1.5, 2.7, 3.1, 4.9])
+
+print(f"Vector: {vector}")
+print(f"Forma (shape): {vector.<span class="code-placeholder" id="q26-part1" contenteditable="true">[...]</span>}")
+print(f"Número de dimensiones: {vector.<span class="code-placeholder" id="q26-part2" contenteditable="true">[...]</span>}")
+print(f"Tipo de datos: {vector.<span class="code-placeholder" id="q26-part3" contenteditable="true">[...]</span>}")
+print(f"Total de elementos: {vector.<span class="code-placeholder" id="q26-part4" contenteditable="true">[...]</span>}")
+
+# Operaciones
+print(f"Suma: {np.sum(vector):.2f}")</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(26)">Verificar Respuesta</button>
+          <div id="q26-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- CATEGORÍA 5: APLICACIONES CIENTÍFICAS -->
+          <h3 class="text-lg font-semibold text-blue-600 border-b border-blue-300 pb-2">Aplicaciones Científicas (2 puntos)</h3>
+          
+          <!-- Pregunta 27 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q27">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">27. Tuplas con Métodos - Index y Count</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">2 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa el código que usa los métodos index() y count() de las tuplas.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: index() encuentra la primera posición, count() cuenta ocurrencias.</p>
+          </div>
+          <div class="code-container">
+          <pre>tupla = (1, 2, 3, 2, 4, 2, 5)
+
+# Encontrar primera posición del 2
+primer_indice = tupla.<span class="code-placeholder" id="q27-part1" contenteditable="true">[...]</span>(2)
+print(f"Primer índice del 2: {primer_indice}")
+
+# Contar ocurrencias del 2
+ocurrencias = tupla.<span class="code-placeholder" id="q27-part2" contenteditable="true">[...]</span>(2)
+print(f"El 2 aparece {ocurrencias} veces")
+
+# Buscar elemento que no existe (generaría error)
+try:
+  indice_inexistente = tupla.index(<span class="code-placeholder" id="q27-part3" contenteditable="true">[...]</span>)
+except <span class="code-placeholder" id="q27-part4" contenteditable="true">[...]</span> as e:
+  print(f"Error: {e}")</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(27)">Verificar Respuesta</button>
+          <div id="q27-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 28 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q28">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">28. Aplicación Shiny Completa - Análisis de Datos</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">4 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa la aplicación Shiny que implementa análisis de datos con entrada de texto y procesamiento de lista.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Parsea entrada de texto, convierte a números y aplica función de análisis.</p>
+          </div>
+          <div class="code-container">
+          <pre>app_ui = ui.page_fluid(
+  ui.h2("Analizador de <span class="code-placeholder" id="q28-part1" contenteditable="true">[...]</span>"),
+  ui.<span class="code-placeholder" id="q28-part2" contenteditable="true">[...]</span>("datos", "Ingrese números separados por comas:", "1,2,3"),
+  ui.output_text("resultado")
+)
+
+def server(input, output, session):
+  @output
+  @render.text
+  def resultado():
+    try:
+      numeros = [<span class="code-placeholder" id="q28-part3" contenteditable="true">[...]</span>(x.strip()) for x in input.datos().<span class="code-placeholder" id="q28-part4" contenteditable="true">[...]</span>(',')]
+      return analizar_datos(numeros)
+    except:
+      return "Error en formato"
+
+app = App(app_ui, server)</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(28)">Verificar Respuesta</button>
+          <div id="q28-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- CATEGORÍA 6: MANIPULACIÓN DE CADENAS Y LÓGICA -->
+          <h3 class="text-lg font-semibold text-blue-600 border-b border-blue-300 pb-2">Manipulación de Cadenas y Lógica (2 puntos)</h3>
+          
+          <!-- Pregunta 29 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q29">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">29. Estructuras Combinadas Avanzadas</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">3 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa el código que combina arrays, listas y tuplas con operaciones de slicing avanzado.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Convierte entre tipos, usa slicing con step y calcula estadísticas.</p>
+          </div>
+          <div class="code-container">
+          <pre>import array
+
+# Crear array inicial
+arr_py = <span class="code-placeholder" id="q29-part1" contenteditable="true">[...]</span>.array('i', [1, 2, 3, 4, 5])
+lista = arr_py.tolist()
+lista.<span class="code-placeholder" id="q29-part2" contenteditable="true">[...]</span>([6, 7, 8])
+
+# Tupla con elementos pares (usando slicing)
+tupla = tuple(lista[<span class="code-placeholder" id="q29-part3" contenteditable="true">[...]</span>])
+
+print(f"Lista: {len(lista)}, Tupla: {len(tupla)}, Suma tupla: {<span class="code-placeholder" id="q29-part4" contenteditable="true">[...]</span>(tupla)}")
+# Resultado esperado: "Lista: 8, Tupla: 4, Suma tupla: 16"</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(29)">Verificar Respuesta</button>
+          <div id="q29-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          <!-- Pregunta 30 -->
+          <div class="question bg-white rounded-lg shadow-sm p-5 border border-gray-200" id="q30">
+          <div class="flex justify-between items-center mb-3">
+          <h4 class="text-lg font-semibold text-gray-800">30. Aplicación Shiny Final - Múltiples Funciones Integradas</h4>
+          <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-sm">4 Puntos</span>
+          </div>
+          <div class="bg-gray-50 p-3 rounded-md mb-3">
+          <p>Completa la aplicación Shiny final que integra procesamiento de edad y número con interfaz completa.</p>
+          <p class="text-sm text-gray-600 mt-2">Sugerencia: Combina sliders, funciones complejas, reactive values y renderizado dinámico.</p>
+          </div>
+          <div class="code-container">
+          <pre>app_ui = ui.page_fluid(
+  ui.h2("Procesador de Edad y Número"),
+  ui.row(
+    ui.column(6, ui.input_slider("edad", "Edad:", 0, 100, <span class="code-placeholder" id="q30-part1" contenteditable="true">[...]</span>)),
+    ui.column(6, ui.input_slider("numero", "Número:", -10, 10, -4))
+  ),
+  ui.<span class="code-placeholder" id="q30-part2" contenteditable="true">[...]</span>("resultado")
+)
+
+def server(input, output, session):
+  @output
+  @render.<span class="code-placeholder" id="q30-part3" contenteditable="true">[...]</span>
+  def resultado():
+    return <span class="code-placeholder" id="q30-part4" contenteditable="true">[...]</span>(input.edad(), input.numero())
+
+app = App(app_ui, server)</pre>
+          </div>
+          <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm mt-2" onclick="checkAnswer(30)">Verificar Respuesta</button>
+          <div id="q30-feedback" class="mt-2 p-3 rounded-md"></div>
+          </div>
+          
+          </div>
+          </div>
+          
+          <div class="text-center mt-10">
+          <button id="calculate-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg text-lg" onclick="calculateFinalGrade()">Calcular Nota Final</button>
+          </div>
+          
+          <div id="results" class="results mt-8 bg-green-50 p-6 rounded-lg border-l-4 border-green-500">
+          <h2 class="text-xl font-semibold text-green-800 mb-4">Resultados de la Evaluación</h2>
+          <div id="results-details" class="space-y-2"></div>
+          <div id="email-notification" class="mt-4 text-center"></div>
+          <div id="score-display" class="mt-6 text-2xl font-bold text-center p-4 bg-green-600 text-white rounded-lg"></div>
+          </div>
+
+          <!-- Ejemplo de referencia -->
+          
+          </div>
+          
+          <script src="js/questions.js"></script>
+          <script src="js/scripts.js"></script>
+</body>
+</html>
